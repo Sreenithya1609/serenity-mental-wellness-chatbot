@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ chatbot_name }}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+        }
+        
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            gap: 20px;
+        }
+        
+        .chat-container {
+            flex: 2;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .sidebar {
+            flex: 1;
+            background: rgba(255,255,255,0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+        }
+        
+        .chat-header {
+            background: {{ theme_color }};
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .privacy-badge {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.7em;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .user-message {
+            justify-content: flex-end;
+        }
+        
+        .bot-message {
+            justify-content: flex-start;
+        }
+        
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            word-wrap: break-word;
+        }
+        
+        .user-message .message-content {
+            background: {{ theme_color }};
+            color: white;
+        }
+        
+        .bot-message .message-content {
+            background: white;
+            border: 1px solid #e0e0e0;
+            color: #333;
+        }
+        
+        .wellness-tip {
+            background: #e8f5e8;
+            border-left: 4px solid #28a745;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .mood-indicator {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 8px;
+        }
+        
+        .mood-happy { background: #d4edda; color: #155724; }
+        .mood-sad { background: #d1ecf1; color: #0c5460; }
+        .mood-anxious { background: #fff3cd; color: #856404; }
+        .mood-stressed { background: #f8d7da; color: #721c24; }
+        .mood-angry { background: #f5c6cb; color: #721c24; }
+        
+        .chat-input {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        #messageInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        #messageInput:focus {
+            border-color: {{ theme_color }};
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: {{ theme_color }};
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .sidebar h3 {
+            color: {{ theme_color }};
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .mood-tracker {
+            margin-bottom: 25px;
+        }
+        
+        .mood-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .mood-btn {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .mood-btn:hover {
+            border-color: {{ theme_color }};
+            background: #f8f9ff;
+        }
+        
+        .mood-btn.selected {
+            background: {{ theme_color }};
+            color: white;
+            border-color: {{ theme_color }};
+        }
+        
+        .crisis-resources {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .crisis-resources h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .crisis-link {
+            display: block;
+            color: #856404;
+            text-decoration: none;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        
+        .crisis-link:hover {
+            text-decoration: underline;
+        }
+        
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .daily-checkin {
+            background: #e8f4fd;
+            border: 1px solid #bee5eb;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+            }
+            
+            .sidebar {
+                order: -1;
+                flex: none;
+                height: auto;
+            }
+            
+            .chat-container {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="chat-container">
+            <div class="chat-header">
+                {{ chatbot_name }}
+                <div class="privacy-badge">🔒 Private & Secure</div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        Hello! I'm Serenity, your mental wellness companion. I'm here to listen, support, and help you with your emotional well-being. How are you feeling today? 💙
+                    </div>
+                </div>
+            </div>
+            
+            <div class="typing-indicator" id="typingIndicator">
+                Serenity is typing...
+            </div>
+            
+            <div class="chat-input">
+                <div class="input-group">
+                    <input type="text" id="messageInput" placeholder="Share what's on your mind..." autocomplete="off">
+                    <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                </div>
+                <div style="text-align: center;">
+                    <button class="btn btn-secondary btn-small" onclick="clearChat()">Clear Chat</button>
+                    <button class="btn btn-secondary btn-small" onclick="showCrisisResources()">Crisis Resources</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sidebar">
+            <div class="daily-checkin" id="dailyCheckin" style="display: none;">
+                <h4>Daily Check-in</h4>
+                <p>How are you feeling today?</p>
+                <button class="btn btn-primary btn-small" onclick="completeDailyCheckin()">Complete Check-in</button>
+            </div>
+            
+            <div class="mood-tracker">
+                <h3>Quick Mood Log</h3>
+                <div class="mood-buttons">
+                    <button class="mood-btn" onclick="selectMood('happy')">😊 Happy</button>
+                    <button class="mood-btn" onclick="selectMood('sad')">😢 Sad</button>
+                    <button class="mood-btn" onclick="selectMood('anxious')">😰 Anxious</button>
+                    <button class="mood-btn" onclick="selectMood('stressed')">😤 Stressed</button>
+                    <button class="mood-btn" onclick="selectMood('angry')">😠 Angry</button>
+                    <button class="mood-btn" onclick="selectMood('neutral')">😐 Neutral</button>
+                </div>
+                <textarea id="moodNotes" placeholder="Optional notes about your mood..." rows="2" style="width: 100%; padding: 8px; border-radius: 8px; border: 1px solid #ddd; resize: vertical;"></textarea>
+                <button class="btn btn-primary btn-small" onclick="logMood()" style="width: 100%; margin-top: 10px;">Log Mood</button>
+            </div>
+            
+            <div class="crisis-resources">
+                <h4>🆘 Need Immediate Help?</h4>
+                <a href="tel:988" class="crisis-link">📞 Crisis Lifeline: 988</a>
+                <a href="sms:741741" class="crisis-link">💬 Text HOME to 741741</a>
+                <p style="font-size: 12px; margin-top: 10px; color: #666;">
+                    Remember: I'm here to support you, but I'm not a replacement for professional mental health care.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatMessages = document.getElementById('chatMessages');
+        const messageInput = document.getElementById('messageInput');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const sessionId = '{{ session_id }}';
+        let selectedMood = null;
+
+        // Send message on Enter key
+        messageInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        async function sendMessage() {
+            const message = messageInput.value.trim();
+            if (!message) return;
+
+            // Add user message to chat
+            addMessage(message, 'user');
+            messageInput.value = '';
+            
+            // Show typing indicator
+            showTyping();
+
+            try {
+                const formData = new FormData();
+                formData.append('message', message);
+                formData.append('session_id', sessionId);
+
+                const response = await fetch('/chat', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    addMessage('I apologize, but I encountered a technical issue. Your feelings are still valid and important. ' + data.error, 'bot');
+                } else {
+                    let botMessage = data.bot_response;
+                    
+                    // Add mood indicator if detected
+                    if (data.detected_mood) {
+                        botMessage += `<span class="mood-indicator mood-${data.detected_mood}">Mood: ${data.detected_mood}</span>`;
+                    }
+                    
+                    addMessage(botMessage, 'bot');
+                    
+                    // Show wellness tip if available
+                    if (data.wellness_tip) {
+                        addWellnessTip(data.wellness_tip);
+                    }
+                    
+                    // Show daily check-in if needed
+                    if (data.needs_checkin) {
+                        document.getElementById('dailyCheckin').style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                addMessage('I\'m experiencing some technical difficulties, but I want you to know that your feelings matter. If you need immediate support, please consider the crisis resources available.', 'bot');
+            } finally {
+                hideTyping();
+            }
+        }
+
+        function addMessage(content, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            contentDiv.innerHTML = content;
+            
+            messageDiv.appendChild(contentDiv);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addWellnessTip(tip) {
+            const tipDiv = document.createElement('div');
+            tipDiv.className = 'wellness-tip';
+            tipDiv.innerHTML = `<strong>💡 Wellness Tip:</strong> ${tip}`;
+            chatMessages.appendChild(tipDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function selectMood(mood) {
+            // Remove previous selection
+            document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+            
+            // Select current mood
+            event.target.classList.add('selected');
+            selectedMood = mood;
+        }
+
+        async function logMood() {
+            if (!selectedMood) {
+                alert('Please select a mood first');
+                return;
+            }
+
+            const notes = document.getElementById('moodNotes').value;
+
+            try {
+                const formData = new FormData();
+                formData.append('mood', selectedMood);
+                formData.append('notes', notes);
+                formData.append('session_id', sessionId);
+
+                const response = await fetch('/log-mood', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                if (data.wellness_tip) {
+                    addWellnessTip(data.wellness_tip);
+                }
+                
+                // Reset form
+                document.querySelectorAll('.mood-btn').forEach(btn => btn.classList.remove('selected'));
+                document.getElementById('moodNotes').value = '';
+                selectedMood = null;
+                
+                addMessage(`Mood logged: ${data.mood}. Thank you for sharing how you're feeling.`, 'bot');
+                
+            } catch (error) {
+                console.error('Error logging mood:', error);
+            }
+        }
+
+        async function completeDailyCheckin() {
+            try {
+                const formData = new FormData();
+                formData.append('session_id', sessionId);
+
+                await fetch('/daily-checkin', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                document.getElementById('dailyCheckin').style.display = 'none';
+                addMessage('Thank you for completing your daily check-in! Remember, taking time for self-reflection is an important part of mental wellness.', 'bot');
+                
+            } catch (error) {
+                console.error('Error completing check-in:', error);
+            }
+        }
+
+        function showTyping() {
+            typingIndicator.style.display = 'block';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function hideTyping() {
+            typingIndicator.style.display = 'none';
+        }
+
+        async function clearChat() {
+            if (confirm('Are you sure you want to clear the chat? This will permanently delete your conversation for privacy.')) {
+                try {
+                    const formData = new FormData();
+                    formData.append('session_id', sessionId);
+                    
+                    await fetch('/clear', { 
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    chatMessages.innerHTML = `
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                Hello! I'm Serenity, your mental wellness companion. I'm here to listen, support, and help you with your emotional well-being. How are you feeling today? 💙
+                            </div>
+                        </div>
+                    `;
+                } catch (error) {
+                    console.error('Error clearing chat:', error);
+                }
+            }
+        }
+
+        function showCrisisResources() {
+            addMessage(`🆘 <strong>Crisis Resources:</strong><br>
+            • National Suicide Prevention Lifeline: <strong>988</strong><br>
+            • Crisis Text Line: Text <strong>HOME to 741741</strong><br>
+            • SAMHSA National Helpline: <strong>1-800-662-4357</strong><br><br>
+            If you're in immediate danger, please call <strong>911</strong> or go to your nearest emergency room.`, 'bot');
+        }
+
+        // Focus on input when page loads
+        window.onload = function() {
+            messageInput.focus();
+        };
+    </script>
+</body>
+</html>

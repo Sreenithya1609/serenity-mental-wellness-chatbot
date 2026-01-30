@@ -1,0 +1,151 @@
+{
+  "crisis_hotlines": {
+    "us": [
+      {
+        "name": "National Suicide Prevention Lifeline",
+        "number": "988",
+        "description": "24/7 crisis support for suicidal thoughts",
+        "available": "24/7",
+        "languages": ["English", "Spanish"]
+      },
+      {
+        "name": "Crisis Text Line",
+        "number": "Text HOME to 741741",
+        "description": "24/7 text-based crisis support",
+        "available": "24/7",
+        "languages": ["English", "Spanish"]
+      },
+      {
+        "name": "SAMHSA National Helpline",
+        "number": "1-800-662-4357",
+        "description": "Treatment referral and information service",
+        "available": "24/7",
+        "languages": ["English", "Spanish"]
+      },
+      {
+        "name": "National Domestic Violence Hotline",
+        "number": "1-800-799-7233",
+        "description": "Support for domestic violence situations",
+        "available": "24/7",
+        "languages": ["English", "Spanish", "200+ others"]
+      }
+    ]
+  },
+  "online_resources": [
+    {
+      "name": "Mental Health America",
+      "url": "https://www.mhanational.org",
+      "description": "Mental health information and screening tools"
+    },
+    {
+      "name": "National Alliance on Mental Illness (NAMI)",
+      "url": "https://www.nami.org",
+      "description": "Support groups and educational resources"
+    },
+    {
+      "name": "Psychology Today Therapist Finder",
+      "url": "https://www.psychologytoday.com/us/therapists",
+      "description": "Find mental health professionals in your area"
+    },
+    {
+      "name": "BetterHelp",
+      "url": "https://www.betterhelp.com",
+      "description": "Online therapy and counseling services"
+    },
+    {
+      "name": "Headspace",
+      "url": "https://www.headspace.com",
+      "description": "Meditation and mindfulness app"
+    },
+    {
+      "name": "Calm",
+      "url": "https://www.calm.com",
+      "description": "Sleep stories, meditation, and relaxation"
+    }
+  ],
+  "self_care_techniques": {
+    "anxiety": [
+      {
+        "name": "4-7-8 Breathing",
+        "description": "Inhale for 4 counts, hold for 7, exhale for 8",
+        "duration": "2-5 minutes"
+      },
+      {
+        "name": "5-4-3-2-1 Grounding",
+        "description": "Name 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste",
+        "duration": "3-5 minutes"
+      },
+      {
+        "name": "Progressive Muscle Relaxation",
+        "description": "Tense and release muscle groups from toes to head",
+        "duration": "10-20 minutes"
+      }
+    ],
+    "depression": [
+      {
+        "name": "Gratitude Journaling",
+        "description": "Write down 3 things you're grateful for each day",
+        "duration": "5-10 minutes"
+      },
+      {
+        "name": "Gentle Movement",
+        "description": "Take a short walk or do light stretching",
+        "duration": "10-30 minutes"
+      },
+      {
+        "name": "Social Connection",
+        "description": "Reach out to a friend or family member",
+        "duration": "Variable"
+      }
+    ],
+    "stress": [
+      {
+        "name": "Time Blocking",
+        "description": "Break tasks into manageable time chunks",
+        "duration": "Planning: 10-15 minutes"
+      },
+      {
+        "name": "Mindful Breathing",
+        "description": "Focus on your breath for several minutes",
+        "duration": "5-10 minutes"
+      },
+      {
+        "name": "Nature Exposure",
+        "description": "Spend time outdoors or look at nature images",
+        "duration": "10-30 minutes"
+      }
+    ]
+  },
+  "professional_help_indicators": [
+    "Persistent feelings of sadness or hopelessness lasting more than 2 weeks",
+    "Thoughts of self-harm or suicide",
+    "Significant changes in sleep, appetite, or energy levels",
+    "Difficulty functioning at work, school, or in relationships",
+    "Substance abuse as a coping mechanism",
+    "Panic attacks or severe anxiety interfering with daily life",
+    "Trauma or PTSD symptoms",
+    "Persistent intrusive thoughts or compulsive behaviors"
+  ],
+  "wellness_tips": {
+    "daily_habits": [
+      "Maintain a consistent sleep schedule",
+      "Practice mindfulness or meditation",
+      "Engage in regular physical activity",
+      "Eat nutritious meals regularly",
+      "Limit alcohol and caffeine intake",
+      "Stay connected with supportive people",
+      "Set boundaries with work and technology",
+      "Practice self-compassion"
+    ],
+    "coping_strategies": [
+      "Identify and challenge negative thought patterns",
+      "Use healthy distractions when overwhelmed",
+      "Practice deep breathing during stress",
+      "Keep a mood journal to track patterns",
+      "Engage in creative activities",
+      "Volunteer or help others",
+      "Learn to say no to excessive commitments",
+      "Celebrate small victories and progress"
+    ]
+  }
+}
